@@ -1,7 +1,11 @@
 # fisco-fiasco
 
-[Fisco Fiasco](https://andrealenzi11.github.io/fisco-fiasco/) is a web application for performing fiscal calculations in Italy.     
-Currently, it supports the fiscal year 2027.   
+<p align="center">
+  <img src="fe/public/LOGO.png" alt="Fisco Fiasco logo" width="128">
+</p>
+
+[Fisco Fiasco](https://andrealenzi11.github.io/fisco-fiasco/) is a web application for performing **fiscal calculations in Italy**.     
+Currently, it supports the **fiscal year 2027**.   
 Fisco Fiasco permits users to analyze:
 - gross and net salaries,
 - INPS contributions, 
@@ -16,7 +20,7 @@ Fisco Fiasco permits users to analyze:
 
 ## Overview
 
-- URL: <https://andrealenzi11.github.io/fisco-fiasco/>
+- **URL:** <https://andrealenzi11.github.io/fisco-fiasco/>
 - Fisco Fiasco is a **fully static website**: every fiscal calculation runs **in the browser of the client**.
 - There is **no backend**, **no database** and **no data leaves the user's device**.
 - All calculations are performed locally (client-side) in the browser with **TypeScript**.
@@ -26,7 +30,7 @@ Fisco Fiasco permits users to analyze:
 
 ## Versioning
 
-- The project follows **semantic versioning** with a single version number `<major>.<minor>.<patch>`, taken from `fe/package.json` file.
+- The project follows **semantic versioning** with a single version number `<major>.<minor>.<patch>`, taken from [`fe/package.json`](fe/package.json) file.
 - Release notes are listed in [`changelog.md`](changelog.md).
 
 ------------------------------

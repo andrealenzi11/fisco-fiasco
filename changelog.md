@@ -1,5 +1,13 @@
 # Changelog
 
+---
+
+## Release 1.1.1 - 13 December 2026
+- Add the project logo to the README.
+- Remove the support and donation section from the About page and related copy/tests.
+- Update GitHub Actions dependencies to their latest versions.
+
+
 ## Release 1.1.0 - 13 December 2026
 - Update the fiscal rules to tax year 2027.
 - Replace the parity tests against the former Python engine with readable scenario tests.
