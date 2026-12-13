@@ -1,0 +1,7 @@
+# Generated / machine-written files
+.next
+out
+node_modules
+package-lock.json
+tests/fixtures
+tsconfig.json
