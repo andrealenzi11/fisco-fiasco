@@ -15,6 +15,13 @@ export const BASE_PATH = `/${REPO_NAME}`;
 export const SITE_URL = `https://${GITHUB_USER}.github.io${BASE_PATH}`;
 
 /**
+ * Google Search Console ownership token, emitted as
+ * <meta name="google-site-verification"> by the root layout metadata.
+ */
+export const GOOGLE_SITE_VERIFICATION =
+  "pJoJafF_b2iRAIJeOK4-6na1gOdWvRydgDPiahiD0AU";
+
+/**
  * Prefixes a root-relative public asset with the base path. Needed only for
  * raw URLs (`<img src>`, metadata icons): `next/link` and `next/navigation`
  * already apply the base path.

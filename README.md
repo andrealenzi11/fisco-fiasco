@@ -126,7 +126,7 @@ The About page contains the author's contacts, the sharing button, the privacy l
 #### `store/` - Zustand store (`useAppStore.ts`) keeping the last results in memory only.
 
 #### `config/` - application configuration.
-* `site.ts`: site URL and base path (the only place to change if the repository is renamed)
+* `site.ts`: site URL, base path (the only place to change if the repository is renamed) and Google Search Console verification token
 * `csp.ts`: Content-Security-Policy.
 
 #### `seo/` - SEO configuration.
@@ -199,3 +199,7 @@ If the repository is renamed (or moved to another account), update `fe/src/confi
 - `robots.txt` and `sitemap.xml` are generated at build time.
 - Search engines only read `robots.txt` at the root of a host (`https://andrealenzi11.github.io/robots.txt`), so on a project page it has **no effect**.
 - The sitemap can be submitted manually in Google Search Console.
+- Site ownership in Google Search Console is verified with an HTML meta tag:
+  * the token is the `GOOGLE_SITE_VERIFICATION` constant in `fe/src/config/site.ts`;
+  * the root layout (`fe/src/app/layout.tsx`) passes it to the Next.js `metadata.verification.google` field, which emits `<meta name="google-site-verification" content="...">` in the `<head>` of every page, including the home page;
+  * the tag must stay in the published site for the verification to remain valid.

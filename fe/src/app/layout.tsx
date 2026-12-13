@@ -4,7 +4,7 @@ import { Roboto } from "next/font/google";
 import ThemeRegistry from "@/lib/ThemeRegistry";
 import { AppServicesProvider } from "@/services/AppServicesProvider";
 import ClientLayout from "@/components/layout/ClientLayout";
-import { withBasePath } from "@/config/site";
+import { GOOGLE_SITE_VERIFICATION, withBasePath } from "@/config/site";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -24,6 +24,11 @@ export const metadata: Metadata = {
   icons: {
     icon: withBasePath("/LOGO.png"),
     apple: withBasePath("/LOGO.png"),
+  },
+  // Google Search Console ownership verification
+  // (emits <meta name="google-site-verification" content="..."> in the <head>).
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION,
   },
   other: {
     "theme-color": "#121212",
