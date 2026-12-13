@@ -18,8 +18,7 @@ import { applyPercentage, computeMarginalTax, findFlatBandRate } from "./rates";
 
 /*
  * IRPEF: gross tax, detractions, bonuses and local surcharges.
- * Detractions are rounded to the cent and floored at zero, as in the
- * original backend.
+ * Detractions are rounded to the cent and floored at zero.
  */
 
 const toCents = (value: number): number => Math.max(0, roundHalfEven(value, 2));

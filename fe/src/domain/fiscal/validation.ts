@@ -7,9 +7,8 @@ import {
 import { isRegion } from "./region";
 
 /*
- * Boundary validation of the engine inputs. Limits and messages are those of
- * the former backend (be/src/schemas.py @ 1122e6c); integer checks replace the implicit
- * coercion performed by Pydantic. The first violation found is thrown.
+ * Boundary validation of the engine inputs (finite numbers, allowed ranges,
+ * integer checks). The first violation found is thrown.
  */
 
 const requireFinite = (

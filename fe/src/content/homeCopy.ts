@@ -124,7 +124,7 @@ export type HomeCopy = {
  */
 export const homeCopy: HomeCopy = {
   intro: {
-    title: "Calcolatore Fiscale (2026)",
+    title: "Calcolatore Fiscale (2027)",
     paragraphs: [
       "<strong>Fisco Fiasco</strong> è un calcolatore che permette di generare un report dettagliato sul tuo stipendio netto e le imposte.",
       "Compila i campi sottostanti e simula differenti scenari al variare del contributo personale al fondo pensione.",
@@ -152,7 +152,7 @@ export const homeCopy: HomeCopy = {
       answer: [
         {
           type: "text",
-          text: "No, i risultati sono una simulazione informativa basata sulle regole fiscali 2026 e non sostituiscono una consulenza professionale. Per situazioni complesse o specifiche, consulta un commercialista o un esperto fiscale. Per maggiori dettagli, puoi consultare la seguente pagina: ",
+          text: "No, i risultati sono una simulazione informativa basata sulle regole fiscali 2027 e non sostituiscono una consulenza professionale. Per situazioni complesse o specifiche, consulta un commercialista o un esperto fiscale. Per maggiori dettagli, puoi consultare la seguente pagina: ",
         },
         {
           type: "link",

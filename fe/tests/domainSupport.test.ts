@@ -15,7 +15,7 @@ import type {
   PerformanceBonusInput,
 } from "../src/domain/fiscal/index.ts";
 
-describe("roundHalfEven (Python round() semantics)", () => {
+describe("roundHalfEven (round-half-to-even semantics)", () => {
   test("exact ties round to even", () => {
     assert.equal(roundHalfEven(0.25, 1), 0.2);
     assert.equal(roundHalfEven(0.75, 1), 0.8);
@@ -94,7 +94,7 @@ describe("validateFiscalReportInput", () => {
     assert.doesNotThrow(() => validateFiscalReportInput(fiscalInput()));
   });
 
-  // Same invalid inputs as the backend suite (test_fiscal_report_request_validation)
+  // Inputs rejected by the boundary validation
   const invalid: [Partial<FiscalReportInput>, string][] = [
     [{ ral: -10_000 }, "ral"],
     [{ num_months: 11 }, "num_months"],

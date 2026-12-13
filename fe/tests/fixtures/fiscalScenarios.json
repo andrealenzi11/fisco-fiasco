@@ -1,0 +1,214 @@
+{
+  "description": "Scenari di calcolo fiscale 2027 con i risultati attesi, verificabili a mano. Importi in euro, aliquote in percentuale. Ogni scenario ridefinisce solo i campi che cambiano rispetto a 'defaults'; 'expected' elenca solo le voci che lo scenario vuole dimostrare (le liste hanno un valore per ogni scenario di contributo al fondo pensione).",
+  "defaults": {
+    "ral": 30000,
+    "num_months": 13,
+    "inps_tax_rate": 9.19,
+    "region": "Lazio",
+    "municipal_tax_rate": 0.9,
+    "pf_employee_contributions": [0],
+    "pf_company_contribution": 0,
+    "bp_daily_amount": 0,
+    "bp_num_days": 220,
+    "bp_electronic": true,
+    "dependent_work_days": 365,
+    "other_income": 0,
+    "has_suitable_dependent_spouse": false,
+    "num_suitable_dependent_children": 0,
+    "brain_gain_case_flag": false,
+    "has_minor_children": false,
+    "tax_credits": 0
+  },
+  "fiscalReport": [
+    {
+      "name": "Reddito basso (12.000 €): detrazione piena e bonus",
+      "check": "INPS = 12.000 x 9,19% = 1.102,8. Imponibile = 12.000 - 1.102,8 = 10.897,2. IRPEF lorda = 10.897,2 x 23% = 2.506,4. Detrazione lavoro dipendente piena (reddito <= 15.000) = 1.955. Il bonus del cuneo fiscale e il trattamento integrativo (1.200) vengono aggiunti al netto.",
+      "input": { "ral": 12000 },
+      "expected": {
+        "inps_tax": 1102.8,
+        "taxable_income": [10897.2],
+        "gross_irpef_tax": [2506.4],
+        "dep_work_detraction": [1955],
+        "cuneo_bonus": [577.6],
+        "renzi_bonus": [1200],
+        "net_irpef_tax": [551.4],
+        "net_salary": [11836.8]
+      }
+    },
+    {
+      "name": "Reddito medio-basso (25.000 €): solo primo scaglione",
+      "check": "INPS = 25.000 x 9,19% = 2.297,5. Imponibile = 22.702,5. IRPEF lorda = 22.702,5 x 23% = 5.221,6. Addizionale comunale = 22.702,5 x 0,9% = 204,3.",
+      "input": { "ral": 25000 },
+      "expected": {
+        "inps_tax": 2297.5,
+        "taxable_income": [22702.5],
+        "gross_irpef_tax": [5221.6],
+        "municipal_tax": [204.3],
+        "net_salary": [21115.5]
+      }
+    },
+    {
+      "name": "Reddito medio (40.000 €, Lombardia): primo e secondo scaglione",
+      "check": "INPS = 40.000 x 9,19% = 3.676. Imponibile = 36.324. IRPEF lorda = 28.000 x 23% + 8.324 x 33% = 6.440 + 2.746,9 = 9.186,9. Addizionale regionale = 36.324 x 1,72% (aliquota della fascia) = 624,8.",
+      "input": { "ral": 40000, "region": "Lombardia" },
+      "expected": {
+        "inps_tax": 3676,
+        "taxable_income": [36324],
+        "gross_irpef_tax": [9186.9],
+        "regional_tax": [624.8],
+        "net_salary": [27832.2]
+      }
+    },
+    {
+      "name": "Reddito 52.000 € senza INPS: il 33% arriva fino a 55.000 € (regola 2027)",
+      "check": "IRPEF lorda = 28.000 x 23% + 24.000 x 33% = 6.440 + 7.920 = 14.360 (con lo scaglione fino a 50.000 € sarebbe 14.560).",
+      "input": { "ral": 52000, "inps_tax_rate": 0 },
+      "expected": {
+        "taxable_income": [52000],
+        "gross_irpef_tax": [14360],
+        "dep_work_detraction": [0],
+        "net_irpef_tax": [14360],
+        "net_salary": [35440.4]
+      }
+    },
+    {
+      "name": "Reddito 60.000 € senza INPS (Lombardia): tutti e tre gli scaglioni",
+      "check": "IRPEF lorda = 28.000 x 23% + 27.000 x 33% + 5.000 x 43% = 6.440 + 8.910 + 2.150 = 17.500. Addizionale regionale = 60.000 x 1,73% = 1.038.",
+      "input": { "ral": 60000, "region": "Lombardia", "inps_tax_rate": 0 },
+      "expected": {
+        "taxable_income": [60000],
+        "gross_irpef_tax": [17500],
+        "regional_tax": [1038],
+        "net_salary": [40922]
+      }
+    },
+    {
+      "name": "Reddito 250.000 € senza INPS: oltre 200.000 € il secondo scaglione resta al 35%",
+      "check": "IRPEF lorda = 28.000 x 23% + 27.000 x 35% + 195.000 x 43% = 6.440 + 9.450 + 83.850 = 99.740. Addizionale regionale = 250.000 x 3,33% = 8.325.",
+      "input": { "ral": 250000, "inps_tax_rate": 0 },
+      "expected": {
+        "gross_irpef_tax": [99740],
+        "regional_tax": [8325],
+        "net_salary": [139685]
+      }
+    },
+    {
+      "name": "Fondo pensione: quattro scenari di contributo (0, 2.000, 5.300, 8.000 €)",
+      "check": "INPS = 45.000 x 9,19% = 4.135,5. Imponibile = 45.000 - 4.135,5 - contributo deducibile. Il contributo deducibile è al massimo 5.300 €: gli scenari 5.300 e 8.000 hanno lo stesso imponibile (36.564,5), ma il netto in busta paga è più basso di 2.700 € nel secondo.",
+      "input": {
+        "ral": 45000,
+        "pf_employee_contributions": [0, 2000, 5300, 8000],
+        "pf_company_contribution": 1000
+      },
+      "expected": {
+        "inps_tax": 4135.5,
+        "pf_company_contr": 1000,
+        "pf_employee_contr": [0, 2000, 5300, 8000],
+        "taxable_income": [40864.5, 38864.5, 36564.5, 36564.5],
+        "net_salary": [29243.8, 28303.9, 26347.4, 23647.4]
+      }
+    },
+    {
+      "name": "Coniuge e due figli a carico",
+      "check": "Detrazione coniuge (reddito tra 15.000 e 40.000 €) = 690. Le detrazioni riducono l'IRPEF fino a lasciare solo il trattamento integrativo.",
+      "input": {
+        "has_suitable_dependent_spouse": true,
+        "num_suitable_dependent_children": 2
+      },
+      "expected": {
+        "taxable_income": [27243],
+        "dep_spouse_detraction": [690],
+        "dep_children_detraction": [1429.4],
+        "net_irpef_tax": [1167.2],
+        "net_salary": [26090.6]
+      }
+    },
+    {
+      "name": "Buoni pasto elettronici: esenti fino a 10 € al giorno",
+      "check": "8 € x 200 giorni = 1.600 €, interamente esenti (sotto i 10 €): il reddito imponibile non cambia rispetto al caso base.",
+      "input": { "bp_daily_amount": 8, "bp_num_days": 200 },
+      "expected": {
+        "bp_net": 1600,
+        "taxable_income": [27243]
+      }
+    },
+    {
+      "name": "Buoni pasto cartacei: esenti solo fino a 4 € al giorno",
+      "check": "Esente = 4 € x 200 giorni = 800 €. Eccedenza = (7 - 4) x 200 = 600 €, che si somma alla RAL (30.000 + 600 = 30.600).",
+      "input": {
+        "bp_daily_amount": 7,
+        "bp_num_days": 200,
+        "bp_electronic": false
+      },
+      "expected": {
+        "ral": 30600,
+        "bp_net": 800,
+        "inps_tax": 2812.1
+      }
+    },
+    {
+      "name": "Regime impatriati (brain gain) con figli minori",
+      "check": "INPS = 100.000 x 9,19% = 9.190. Reddito dopo INPS = 90.810. Con figli minori è imponibile il 40%: 90.810 x 40% = 36.324.",
+      "input": {
+        "ral": 100000,
+        "brain_gain_case_flag": true,
+        "has_minor_children": true
+      },
+      "expected": {
+        "inps_tax": 9190,
+        "taxable_income": [36324],
+        "gross_irpef_tax": [9186.9]
+      }
+    }
+  ],
+  "performanceBonus": [
+    {
+      "name": "Premio sotto il limite: imposta sostitutiva al 5%",
+      "check": "INPS = 2.000 x 9,19% = 183,8. Netto INPS = 1.816,2. Imposta sostitutiva = 1.816,2 x 5% = 90,8. Netto = 1.725,4.",
+      "input": {
+        "gross_amount": 2000,
+        "ral_previous_year": 30000,
+        "inps_tax_rate": 9.19,
+        "substitute_tax_rate": 5,
+        "max_substitute_tax_amount": 5000
+      },
+      "expected": {
+        "inps_tax": 183.8,
+        "fiscal_tax": 90.8,
+        "net_amount": 1725.4
+      }
+    },
+    {
+      "name": "Reddito dell'anno precedente sopra 80.000 €: niente imposta sostitutiva",
+      "check": "Il premio (2.000 €) è tassato con gli scaglioni IRPEF: 2.000 x 23% = 460.",
+      "input": {
+        "gross_amount": 2000,
+        "ral_previous_year": 80000.01,
+        "inps_tax_rate": 0,
+        "substitute_tax_rate": 5,
+        "max_substitute_tax_amount": 5000
+      },
+      "expected": {
+        "inps_tax": 0,
+        "fiscal_tax": 460,
+        "net_amount": 1540
+      }
+    },
+    {
+      "name": "Premio sopra il limite: sostitutiva fino al tetto, IRPEF sull'eccedenza",
+      "check": "INPS = 10.000 x 9,19% = 919. Netto INPS = 9.081. Sostitutiva = 3.000 x 5% = 150. Eccedenza = 9.081 - 3.000 = 6.081, tassata al 23% = 1.398,6. Imposta totale = 1.548,6. Netto = 9.081 - 1.548,6 = 7.532,4.",
+      "input": {
+        "gross_amount": 10000,
+        "ral_previous_year": 40000,
+        "inps_tax_rate": 9.19,
+        "substitute_tax_rate": 5,
+        "max_substitute_tax_amount": 3000
+      },
+      "expected": {
+        "inps_tax": 919,
+        "fiscal_tax": 1548.6,
+        "net_amount": 7532.4
+      }
+    }
+  ]
+}

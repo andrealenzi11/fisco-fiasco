@@ -20,7 +20,7 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: "Fisco Fiasco",
   description:
-    "Calcolatore fiscale online pensato per i lavoratori italiani. Gratuito e facile da usare, con normativa aggiornata all'anno fiscale 2026.",
+    "Calcolatore fiscale online pensato per i lavoratori italiani. Gratuito e facile da usare, con normativa aggiornata all'anno fiscale 2027.",
   icons: {
     icon: withBasePath("/LOGO.png"),
     apple: withBasePath("/LOGO.png"),

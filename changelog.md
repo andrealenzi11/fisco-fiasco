@@ -1,7 +1,10 @@
 # Changelog
 
-## Notes
-- **version format:** single version <major>.<minor>.<patch>, taken from `fe/package.json`. 
+## Release 1.1.0 - 13 December 2026
+- Update the fiscal rules to tax year 2027.
+- Replace the parity tests against the former Python engine with readable scenario tests.
+- Simplify the GitHub Pages workflow: remove the Next.js build cache step.
+
 
 ## Release 1.0.0 - 13 December 2026
 - Port the fiscal engine from Python to TypeScript (`fe/src/domain/fiscal`): calculations now run in the browser.

@@ -57,7 +57,7 @@ const softwareApplicationSchema = {
     "Calcolo IRPEF, INPS, addizionali, imponibile, detrazioni, bonus",
     "Simulazione sull'impatto dei contributi al fondo pensione",
     "Scenari fiscali per lavoratori italiani",
-    "Normativa fiscale aggiornata all'anno 2026",
+    "Normativa fiscale aggiornata all'anno 2027",
   ],
 };
 

@@ -3,9 +3,8 @@ import type { Region } from "./region";
 /*
  * Input/output models of the fiscal engines.
  *
- * Field names are snake_case on purpose: they are identical to the former REST
- * contract of the Python backend, so the results UI and the golden fixtures
- * generated from the Python reference engine keep working unchanged.
+ * Field names are snake_case on purpose: they are the stable names used by the
+ * results UI and by the test fixtures.
  * All amounts are in euro, all rates are percentages (9.19 = 9.19%).
  */
 

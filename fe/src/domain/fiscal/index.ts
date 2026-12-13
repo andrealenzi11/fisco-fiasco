@@ -1,7 +1,7 @@
 /** Public API of the fiscal domain (pure TypeScript, no React / browser dependencies). */
 export * from "./models";
 export { Region, ALL_REGIONS, isRegion } from "./region";
-export { DEFAULT_TAX_RULES, TAX_RULES_2026 } from "./rules";
+export { DEFAULT_TAX_RULES, TAX_RULES_2027 } from "./rules";
 export type { TaxRules } from "./rules";
 export {
   computeFiscalReport,

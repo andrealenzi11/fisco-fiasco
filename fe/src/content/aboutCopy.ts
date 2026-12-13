@@ -50,7 +50,7 @@ export const aboutCopy: AboutCopy = {
   title: "About Fisco Fiasco",
   introduction: [
     "Fisco Fiasco è un'applicazione web nata per aiutare i lavoratori italiani a navigare nel complesso mondo della tassazione. L'obiettivo di Fisco Fiasco è di rendere trasparente il calcolo dello stipendio netto e l'impatto dei contributi previdenziali.",
-    "Tutti i calcoli sono basati sulle normative vigenti (legge di bilancio 2026).",
+    "Tutti i calcoli sono basati sulle normative vigenti (legge di bilancio 2027).",
   ],
   disclaimer: [
     "I calcoli effettuati dall'applicazione sono a scopo informativo, potrebbero non essere accurati, e non costituiscono consulenza fiscale professionale. Fisco Fiasco non si assume alcuna responsabilità per eventuali discrepanze tra i calcoli forniti e le dichiarazioni fiscali ufficiali.",

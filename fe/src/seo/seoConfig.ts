@@ -7,7 +7,7 @@ export const DefaultTitle: string = "Fisco Fiasco";
 // Kept on a single line (no newlines): it is emitted as-is in <meta> description tags.
 export const DefaultDescription: string = [
   "Calcolatore fiscale online pensato per i lavoratori italiani.",
-  "Gratuito e facile da usare, con normativa aggiornata all'anno fiscale 2026.",
+  "Gratuito e facile da usare, con normativa aggiornata all'anno fiscale 2027.",
   "Partendo dal tuo stipendio lordo, calcola: stipendio netto, tasse (INPS, IRPEF, addizionali), imponibile, detrazioni, bonus.",
   "Analizza il tuo scenario fiscale in pochi clic variando il contributo versato al fondo pensione.",
 ].join(" ");

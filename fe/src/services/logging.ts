@@ -1,6 +1,5 @@
 /*
- * Client-side logging. Replaces the backend error log stored on PostgreSQL:
- * entries never leave the browser (console + bounded in-memory buffer).
+ * Client-side logging: entries never leave the browser (console + bounded in-memory buffer).
  */
 
 export type LogLevel = "debug" | "info" | "warn" | "error";

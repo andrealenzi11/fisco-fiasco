@@ -1,7 +1,7 @@
 # fisco-fiasco
 
-Fisco Fiasco is a web application for performing fiscal calculations in Italy.   
-Currently, it supports the fiscal year 2026.   
+[Fisco Fiasco](https://andrealenzi11.github.io/fisco-fiasco/) is a web application for performing fiscal calculations in Italy.     
+Currently, it supports the fiscal year 2027.   
 Fisco Fiasco permits users to analyze:
 - gross and net salaries,
 - INPS contributions, 
@@ -16,6 +16,7 @@ Fisco Fiasco permits users to analyze:
 
 ## Overview
 
+- URL: <https://andrealenzi11.github.io/fisco-fiasco/>
 - Fisco Fiasco is a **fully static website**: every fiscal calculation runs **in the browser of the client**.
 - There is **no backend**, **no database** and **no data leaves the user's device**.
 - All calculations are performed locally (client-side) in the browser with **TypeScript**.
@@ -26,6 +27,7 @@ Fisco Fiasco permits users to analyze:
 ## Versioning
 
 - The project follows **semantic versioning** with a single version number `<major>.<minor>.<patch>`, taken from `fe/package.json` file.
+- Release notes are listed in [`changelog.md`](changelog.md).
 
 ------------------------------
 
@@ -36,6 +38,8 @@ Fisco Fiasco permits users to analyze:
 - **React 19** and **Material-UI 9** for the UI (dark mode included).
 - **Zustand** keeps the last results in memory (nothing is persisted).
 - **React Hook Form** with **Yup** for form handling and field-level validation.
+- **Node.js 24**: required for development and used by CI. Tests run on the built-in Node test runner (`node --test`) with native TypeScript support (`--experimental-strip-types`), so no extra test framework is needed.
+- **ESLint** and **Prettier** for linting and code formatting.
 - **GitHub Pages** is used for hosting the static site and is deployed by `.github/workflows/deploy-pages.yml`.
 
 ------------------------------
@@ -45,14 +49,16 @@ Fisco Fiasco permits users to analyze:
 - `.github/workflows/deploy-pages.yml`: CI (lint, typecheck, tests, build) and deployment to GitHub Pages.
 - `fe/`: the web application.
   * `eslint.config.mjs`: lint configuration.
+  * `.prettierignore`: files skipped by Prettier (build output, lockfile, test fixtures).
   * `next.config.ts`: Next.js static-export configuration (`output: "export"`, base path).
   * `package.json`: dependencies, npm scripts and app version.
   * `package-lock.json`: exact versions of dependencies.
   * `tsconfig.json`: TypeScript (strict) configuration.
-  * `fe/public/`: static assets (images, fonts, etc.).
-  * `fe/scripts/`: build and development scripts.
-  * `fe/src/`: global source directory for the application code (fiscal engine, services, app, components).
-  * `fe/tests/`: unit tests, including parity tests against the former Python engine.
+  * `public/`: static assets (logo).
+  * `scripts/`: build and development scripts:
+    `postbuild.mjs` (post-build step that injects the CSP via `injectCsp.mjs`) and `preview.mjs` (local server that mimics GitHub Pages).
+  * `src/`: global source directory for the application code (fiscal engine, services, app, components).
+  * `tests/`: unit tests (`*.test.ts`), the test loader (`helpers/`) and human-readable scenario fixtures (`fixtures/`).
 - `.gitignore`: specifies files and directories to be ignored by Git.
 - `changelog.md`: release notes and version history.
 - `LICENSE`: license file.
@@ -67,7 +73,7 @@ Fisco Fiasco permits users to analyze:
 ```
 UI (app/, components/)  ──►  services/ (use case, DI)  ──►  domain/fiscal (pure engine)
                                     │                              ▲
-                                    └── logging (console/memory)   └── rules/taxYear2026.ts (data)
+                                    └── logging (console/memory)   └── rules/taxYear2027.ts (data)
 ```
 
 - **UI** (`app/`, `components/`): pages and React components; no fiscal logic.
@@ -78,13 +84,13 @@ UI (app/, components/)  ──►  services/ (use case, DI)  ──►  domain/f
 
 #### `domain/` - business logic (pure TypeScript).
 * `fiscal/`: contains the core fiscal engine logic.
-  - `models.ts`: input/output models (field names identical to the former REST contract).
+  - `models.ts`: input/output models (snake_case field names).
   - `validation.ts`: boundary validation, raising typed `ValidationError`s.
-  - `rules/`: `TaxRules` interface (`types.ts`) and one data object per tax year (`taxYear2026.ts`).
+  - `rules/`: `TaxRules` interface (`types.ts`) and one data object per tax year (`taxYear2027.ts`).
     A new year or a changed bracket is a data change, not a code change.
   - `calculators/`: one pure function per fiscal concept (IRPEF in `irpef.ts`, income, rates, …), parameterized by the rules.
   - `engines/`: `fiscalReportEngine.ts` and `performanceBonusEngine.ts` compose the calculators;
-    results are rounded like Python's `round()` (half-even) for parity with the old backend.
+    results are rounded half-to-even to one decimal digit.
   - `region.ts`: regional/municipal surcharge data helpers.
   - `index.ts`: public entry point of the domain.
 * `shared/`: rounding, domain errors and invariant guards.
@@ -92,7 +98,7 @@ UI (app/, components/)  ──►  services/ (use case, DI)  ──►  domain/f
 #### `services/` - application layer.
 * `fiscalCalculationService.ts`: use case (form → engines → typed `CalculationResult`).
 * `formMapping.ts`: maps form values to domain input.
-* `logging.ts`: console + in-memory logger (replaces the old DB error log).
+* `logging.ts`: console + in-memory logger (entries never leave the browser).
 * `container.ts`: composition root (dependency wiring).
 * `AppServicesProvider.tsx`: React context used for dependency injection.
     
@@ -132,25 +138,27 @@ UI (app/, components/)  ──►  services/ (use case, DI)  ──►  domain/f
 
 ## Local development
 
+Requires **Node.js 24** and npm.
+
 ```bash
 cd fe
 npm install           # install dependencies from package.json
 npm outdated          # check for outdated dependencies
 npm ci                # install exact dependencies from package-lock.json
 npm run dev           # run the development server at http://localhost:3000/ and create the 'fe/.next/' directory
-npm test              # run unit and parity tests
+npm test              # run unit and scenario tests
 npm run lint          # run the linter
 npm run typecheck     # run TypeScript type checks
 npm run format:check  # check code formatting with Prettier (`npm run format` to fix)
 npm run build         # build the static export in 'fe/out/'
-npm run preview       # serve fe/out/ like GitHub Pages: http://localhost:4173/fisco-fiasco/
+npm run preview       # serve fe/out/ like GitHub Pages: http://localhost:4173/fisco-fiasco/ (run `npm run build` first)
 ```
 
 - There is no environment configuration: the site is always published at **https://andrealenzi11.github.io/fisco-fiasco/**, so pages are served under the `/fisco-fiasco` base path, also in development.
 - Site URL and base path are constants in `fe/src/config/site.ts`.
 - The app version is the `version` field of `fe/package.json`.
-- `fe/tests/fixtures/pythonReference.json` contains outputs of the former Python backend on 90 seeded inputs; 
-- `fe/tests/fiscalEngine.golden.test.ts` requires the TypeScript engine to match them exactly.
+- `fe/tests/fixtures/fiscalScenarios.json` lists readable scenarios (inputs, expected results and a hand-check note explaining the arithmetic).
+- `fe/tests/fiscalScenarios.test.ts` requires the engines to return exactly the expected values.
 - When a fiscal rule is changed on purpose, update the affected expectations together with the rule.
 
 ------------------------------
@@ -170,7 +178,7 @@ If the repository is renamed (or moved to another account), update `fe/src/confi
 
 ### Content-Security-Policy
 
-- **Problem**: GitHub Pages cannot set HTTP response headers, so the policy previously set by Nginx is emitted as a `<meta http-equiv>` tag.
+- **Problem**: GitHub Pages cannot set HTTP response headers, so the policy is emitted as a `<meta http-equiv>` tag.
 - **Policy**: defined in `fe/src/config/csp.ts`.
 - **Injection**:
   * a meta policy only governs what follows it in the document;

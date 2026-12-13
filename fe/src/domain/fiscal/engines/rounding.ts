@@ -1,12 +1,12 @@
 import { roundHalfEven } from "../../shared/rounding";
 
-/** Reports are exposed with one decimal digit, like the former backend responses. */
+/** Reports are exposed with one decimal digit (tenths of a euro). */
 export const REPORT_DECIMALS = 1;
 
 export interface ReportOptions {
   /**
-   * Decimal digits of the reported amounts (default: `REPORT_DECIMALS`, which
-   * keeps parity with the Python backend). `null` returns the exact values, for
+   * Decimal digits of the reported amounts (default: `REPORT_DECIMALS`).
+   * `null` returns the exact values, for
    * callers that round only once, at display time: rounding to one decimal and
    * then to whole euros would turn 1234.46 into 1235.
    */

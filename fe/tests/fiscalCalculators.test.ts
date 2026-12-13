@@ -1,6 +1,6 @@
 /**
- * Unit tests of the single calculators, ported from the former backend suite
- * (be/src/testing/fiscal_computation_testing.py at commit 1122e6c) with the same tolerances.
+ * Unit tests of the single calculators (amounts are compared within a small
+ * tolerance).
  */
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -32,7 +32,7 @@ import {
   computePerformanceBonusReport,
   InvariantViolationError,
   Region,
-  TAX_RULES_2026 as R,
+  TAX_RULES_2027 as R,
 } from "../src/domain/fiscal/index.ts";
 import type {
   FiscalReportInput,
@@ -143,7 +143,8 @@ describe("IRPEF calculators", () => {
       [10_000, 2_300],
       [30_000, 7_100],
       [50_000, 13_700],
-      [100_000, 35_200],
+      [55_000, 15_350],
+      [100_000, 34_700],
     ]) {
       close(computeGrossIrpef(income, R.irpef), expected);
     }
@@ -152,7 +153,7 @@ describe("IRPEF calculators", () => {
   test("from 200k € the second bracket stays at 35%", () => {
     close(
       computeGrossIrpef(200_000, R.irpef),
-      28_000 * 0.23 + 22_000 * 0.35 + 150_000 * 0.43,
+      28_000 * 0.23 + 27_000 * 0.35 + 145_000 * 0.43,
     );
   });
 
@@ -306,32 +307,22 @@ const baseInput = (
 });
 
 describe("fiscal report engine", () => {
-  test("reference scenario from the backend test suite", () => {
-    const report = computeFiscalReport(
-      baseInput({
-        ral: 57_800,
-        num_months: 14,
-        bp_daily_amount: 6.7,
-        pf_employee_contributions: [1734, 2312, 2890, 3468],
-        pf_company_contribution: 1445,
-        municipal_tax_rate: 0.8,
-      }),
-    );
-    assert.equal(report.ral, 57_800);
-    assert.equal(report.bp_net, 1474);
-    assert.equal(report.inps_tax, 5311.8);
-    assert.deepEqual(
-      report.taxable_income,
-      [50754.2, 50176.2, 49598.2, 49020.2],
-    );
+  const referenceScenario = () =>
+    baseInput({
+      ral: 57_800,
+      num_months: 14,
+      bp_daily_amount: 6.7,
+      pf_employee_contributions: [1734, 2312, 2890, 3468],
+      pf_company_contribution: 1445,
+      municipal_tax_rate: 0.8,
+    });
+
+  test("2027 rules: the 33% bracket extends up to 55k €", () => {
+    const report = computeFiscalReport(referenceScenario(), R);
+    // Taxable income above 50k € is taxed at 33% instead of 43%.
     assert.deepEqual(
       report.net_irpef_tax,
-      [14024.3, 13775.8, 13532.5, 13291.6],
-    );
-    assert.deepEqual(report.net_salary, [34633.7, 34328.1, 34017.3, 33704.1]);
-    assert.deepEqual(
-      report.monthly_net_salary,
-      [2473.8, 2452.0, 2429.8, 2407.4],
+      [13948.9, 13758.1, 13532.5, 13291.6],
     );
   });
 
@@ -415,7 +406,7 @@ describe("performance bonus engine", () => {
     assert.equal(report.fiscal_tax, 460);
   });
 
-  test("gross just above the cap no longer fails (backend raised an error)", () => {
+  test("gross just above the cap clamps the excess at zero", () => {
     const report = computePerformanceBonusReport({
       gross_amount: 5_100,
       ral_previous_year: 30_000,

@@ -6,27 +6,26 @@ const flat = (ratePct: number): readonly FlatRateBand[] => [
 ];
 
 /**
- * Fiscal parameters for tax year 2026, ported 1:1 from the Python backend
- * (be/src/fiscal_computation.py and be/src/regional_logic.py, v0.0.9 at
- * commit 1122e6c). Parity is enforced by tests/fiscalEngine.golden.test.ts.
+ * Fiscal parameters for tax year 2027. The expected results of these rules
+ * are pinned by tests/fiscalScenarios.test.ts (fixtures/fiscalScenarios.json).
  *
  * Regional surcharges source:
  * https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/sceltaregione.htm
  */
-export const TAX_RULES_2026: TaxRules = {
-  taxYear: 2026,
+export const TAX_RULES_2027: TaxRules = {
+  taxYear: 2027,
 
   irpef: {
     brackets: [
       { upTo: 28_000, rate: 0.23 },
-      { upTo: 50_000, rate: 0.33 },
+      { upTo: 55_000, rate: 0.33 },
       { upTo: null, rate: 0.43 },
     ],
-    // From 200k€ the 2026 cut of the second bracket (35% -> 33%) does not apply.
+    // From 200k€ the 2027 cut of the second bracket (35% -> 33%) does not apply.
     highIncomeThreshold: 200_000,
     highIncomeBrackets: [
       { upTo: 28_000, rate: 0.23 },
-      { upTo: 50_000, rate: 0.35 },
+      { upTo: 55_000, rate: 0.35 },
       { upTo: null, rate: 0.43 },
     ],
   },

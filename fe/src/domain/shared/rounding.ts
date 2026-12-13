@@ -1,6 +1,6 @@
 /**
- * Rounds `value` to `digits` decimal places with the same semantics as
- * Python's built-in `round()` on floats, which the original backend used:
+ * Rounds `value` to `digits` decimal places with round-half-to-even
+ * semantics on floats:
  *  - the decision is taken on the exact binary value (so 2.675 -> 2.67,
  *    because 2.675 is stored as 2.67499999...);
  *  - exact ties are rounded half-to-even (so 0.25 -> 0.2, 0.75 -> 0.8).

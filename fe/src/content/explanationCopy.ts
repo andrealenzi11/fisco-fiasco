@@ -55,7 +55,7 @@ export const explanationCopy: ExplanationCopy = {
     {
       title: "Calcolo dell'IRPEF lorda",
       content:
-        "Si applica l'Imposta Progressiva sul Reddito Imponibile (IRPEF) secondo gli scaglioni vigenti: 23% (fino a 28.000 €), 33% (da 28.001 € a 50.000 €) e 43% (oltre 50.000 €).",
+        "Si applica l'Imposta Progressiva sul Reddito Imponibile (IRPEF) secondo gli scaglioni vigenti: 23% (fino a 28.000 €), 33% (da 28.001 € a 55.000 €) e 43% (oltre 55.000 €).",
     },
     {
       title: "Applicazione delle detrazioni fiscali",
@@ -112,7 +112,7 @@ I contributi versati al fondo pensione sono deducibili dal reddito imponibile fi
       title: "IRPEF (Imposta sul Reddito delle Persone Fisiche)",
       content:
         "È l'imposta principale sul reddito in Italia, calcolata con aliquote progressive su diversi scaglioni di reddito. \n\
-Gli scaglioni IRPEF 2026 sono: 23% fino a 28.000 €, 33% da 28.001 € a 50.000 €, e 43% oltre 50.000 €. \n",
+Gli scaglioni IRPEF 2027 sono: 23% fino a 28.000 €, 33% da 28.001 € a 55.000 €, e 43% oltre 55.000 €. \n",
     },
     {
       title: "Detrazioni Fiscali",

@@ -2,8 +2,8 @@ import { InvariantViolationError } from "../../shared/errors";
 import type { FlatRateBand, MarginalBracket } from "../rules/types";
 
 /*
- * Generic rate helpers. The arithmetic (operation order included) mirrors the
- * Python reference engine so that results are bit-for-bit identical.
+ * Generic rate helpers. The order of the operations is part of the contract:
+ * it determines the floating-point results that the tests assert exactly.
  */
 
 /** `amount * ratePct / 100`, e.g. applyPercentage(1000, 9.19) === 91.9. */

@@ -6,7 +6,7 @@ import type { Region } from "../region";
  * The calculators are pure functions of (input, rules): supporting a new tax
  * year means adding a new `TaxRules` object, not editing the calculators.
  * Every band uses an inclusive upper bound (`income <= upTo`), with `null`
- * meaning "no upper bound", matching the original backend.
+ * meaning "no upper bound".
  */
 
 /** A bracket of a marginal (progressive) tax: `rate` applies only to the income slice inside it. */
