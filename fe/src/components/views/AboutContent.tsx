@@ -8,7 +8,6 @@ import {
   Grid,
 } from "@mui/material";
 import ContactMailIcon from "@mui/icons-material/ContactMail";
-import VolunteerActivismIcon from "@mui/icons-material/VolunteerActivism";
 import ShareIcon from "@mui/icons-material/Share";
 import PrivacyTipIcon from "@mui/icons-material/PrivacyTip";
 import CopyrightIcon from "@mui/icons-material/Copyright";
@@ -143,98 +142,6 @@ export default function AboutContent({ copy }: AboutContentProps) {
             <CopyButton text={copy.contact.email} label="Email" />
           </Box>
         </Grid>
-        <Divider sx={{ my: 4 }} />
-
-        {/* Support Section */}
-        <Box sx={{ mt: 4 }}>
-          <Box
-            sx={{
-              mb: 0.5,
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
-            }}
-          >
-            <Box
-              component="span"
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                color: "primary.main",
-                mb: 1,
-              }}
-            >
-              <VolunteerActivismIcon fontSize="medium" />
-            </Box>
-            <Typography
-              variant="h5"
-              gutterBottom={false}
-              color="text.primary"
-              aria-label="about page support title"
-              sx={{ fontWeight: "bold", lineHeight: 1.2, mb: 1 }}
-            >
-              {copy.supportTitle}
-            </Typography>
-          </Box>
-          {copy.supportDescription.map((paragraph, index) => (
-            <Typography
-              key={index}
-              variant="body1"
-              component="p"
-              sx={{ mb: 2 }}
-              aria-label="about page support description"
-            >
-              {paragraph}
-            </Typography>
-          ))}
-          <Grid container spacing={2}>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <Typography
-                variant="subtitle1"
-                aria-label="about page support iban label"
-                color="secondary.main"
-                sx={{ mb: 0.25, fontWeight: "bold" }}
-              >
-                {copy.supportMethods.iban.label}:
-              </Typography>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                <Typography
-                  variant="body1"
-                  aria-label="about page support iban value"
-                >
-                  {copy.contact.iban}
-                </Typography>
-                <CopyButton
-                  text={copy.contact.iban}
-                  label={copy.supportMethods.iban.label}
-                />
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <Typography
-                variant="subtitle1"
-                aria-label="about page support paypal label"
-                color="secondary.main"
-                sx={{ mb: 0.25, fontWeight: "bold" }}
-              >
-                {copy.supportMethods.paypal.label}:
-              </Typography>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                <Typography
-                  variant="body1"
-                  aria-label="about page support paypal value"
-                >
-                  {copy.contact.paypal}
-                </Typography>
-                <CopyButton
-                  text={copy.contact.paypal}
-                  label={copy.supportMethods.paypal.label}
-                />
-              </Box>
-            </Grid>
-          </Grid>
-        </Box>
         <Divider sx={{ my: 4 }} />
 
         {/* Sharing Section */}

@@ -1,6 +1,6 @@
 /**
  * Static content for the About page
- * Contains all text, contact information, and support details
+ * Contains all text, contact information
  * This separation enables full SSG optimization
  */
 
@@ -8,8 +8,6 @@
 export type ContactInfo = {
   name: string;
   email: string;
-  iban: string;
-  paypal: string;
 };
 
 /** About page content structure */
@@ -20,18 +18,6 @@ export type AboutCopy = {
   contactsTitle: string;
   contactsDescription: string;
   contact: ContactInfo;
-  supportTitle: string;
-  supportDescription: string[];
-  supportMethods: {
-    iban: {
-      label: string;
-      tooltip: string;
-    };
-    paypal: {
-      label: string;
-      tooltip: string;
-    };
-  };
   shareTitle: string;
   shareDescription: string;
   shareButton: string;
@@ -61,22 +47,6 @@ export const aboutCopy: AboutCopy = {
   contact: {
     name: "Andrea Lenzi",
     email: "andrealenziofficial@gmail.com",
-    iban: "IT40T3608105138293827793839",
-    paypal: "paypal.me/AndreaLenzi827",
-  },
-  supportTitle: "Supporta il Progetto",
-  supportDescription: [
-    "Fisco Fiasco è utilizzabile in modo completamente gratuito, ma il suo sviluppo e mantenimento comportano costi. Se trovi utile questo strumento e vuoi supportare il progetto, puoi fare una donazione tramite:",
-  ],
-  supportMethods: {
-    iban: {
-      label: "IBAN",
-      tooltip: "Bonifico bancario",
-    },
-    paypal: {
-      label: "PayPal",
-      tooltip: "Donazione via PayPal",
-    },
   },
   shareTitle: "Condividi",
   shareDescription:

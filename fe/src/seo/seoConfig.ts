@@ -17,7 +17,6 @@ export const AuthorName: string = "Andrea Lenzi";
 export const AuthorEmail: string = "andrealenziofficial@gmail.com";
 export const AuthorLocation: string = "Rome, Italy";
 export const AuthorOrcid: string = "https://orcid.org/0000-0002-8997-9862";
-export const PAYPAL: string = "paypal.me/AndreaLenzi827";
 
 // Shared SEO constants and dates.
 export const SiteName: string = "Fisco Fiasco";

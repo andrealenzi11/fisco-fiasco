@@ -5,7 +5,7 @@ import { aboutCopy } from "../src/content/aboutCopy.ts";
 import { explanationCopy } from "../src/content/explanationCopy.ts";
 import { homeCopy } from "../src/content/homeCopy.ts";
 import { privacyCopy } from "../src/content/privacyCopy.ts";
-import { AuthorEmail, AuthorName, PAYPAL } from "../src/seo/seoConfig.ts";
+import { AuthorEmail, AuthorName } from "../src/seo/seoConfig.ts";
 import { sanitizeInlineHtml } from "../src/utils/sanitizeInlineHtml.ts";
 
 /**
@@ -59,15 +59,10 @@ describe("aboutCopy", () => {
   test("contact details are consistent with the SEO configuration", () => {
     assert.equal(aboutCopy.contact.name, AuthorName);
     assert.equal(aboutCopy.contact.email, AuthorEmail);
-    assert.equal(aboutCopy.contact.paypal, PAYPAL);
   });
 
   test("the email address is well formed", () => {
     assert.match(aboutCopy.contact.email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/);
-  });
-
-  test("the IBAN has the Italian format", () => {
-    assert.match(aboutCopy.contact.iban, /^IT\d{2}[A-Z]\d{10}[A-Z0-9]{12}$/);
   });
 
   test("provides at least one introduction and disclaimer paragraph", () => {

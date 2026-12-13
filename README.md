@@ -54,7 +54,7 @@ Fisco Fiasco permits users to analyze:
   * `package.json`: dependencies, npm scripts and app version.
   * `package-lock.json`: exact versions of dependencies.
   * `tsconfig.json`: TypeScript (strict) configuration.
-  * `public/`: static assets (logo).
+  * `public/`: static assets (logo `LOGO.png`).
   * `scripts/`: build and development scripts:
     `postbuild.mjs` (post-build step that injects the CSP via `injectCsp.mjs`) and `preview.mjs` (local server that mimics GitHub Pages).
   * `src/`: global source directory for the application code (fiscal engine, services, app, components).
@@ -90,11 +90,11 @@ UI (app/, components/)  ──►  services/ (use case, DI)  ──►  domain/f
     A new year or a changed bracket is a data change, not a code change.
   - `calculators/`: one pure function per fiscal concept (IRPEF in `irpef.ts`, income, rates, …), parameterized by the rules.
   - `engines/`: `fiscalReportEngine.ts` and `performanceBonusEngine.ts` compose the calculators;
-    results are rounded half-to-even to one decimal digit.
+    results are rounded half-to-even to one decimal digit (`rounding.ts`).
   - `region.ts`: regional/municipal surcharge data helpers.
   - `index.ts`: public entry point of the domain.
-* `shared/`: rounding, domain errors and invariant guards.
-  
+* `shared/`: half-to-even rounding (`rounding.ts`), domain errors (`errors.ts`) and invariant guards (`guards.ts`).
+
 #### `services/` - application layer.
 * `fiscalCalculationService.ts`: use case (form → engines → typed `CalculationResult`).
 * `formMapping.ts`: maps form values to domain input.
@@ -108,6 +108,8 @@ UI (app/, components/)  ──►  services/ (use case, DI)  ──►  domain/f
 * `error.tsx`, `not-found.tsx`: error pages.
 * `robots.ts`, `sitemap.ts`: generated SEO files.
 
+The About page contains the author's contacts, the sharing button, the privacy link and the intellectual-property notice.
+
 #### `components/` - React UI components.
 * `form/`: input form sections (income, pension, bonus, benefits, …).
 * `output/`: result tables and summaries (`fiscal-report/` holds the report views).
@@ -115,7 +117,7 @@ UI (app/, components/)  ──►  services/ (use case, DI)  ──►  domain/f
 * `layout/`: header, footer and client layout shell.
 * `common/`: reusable widgets (tooltips, cards, copy/share buttons, route guard).
 
-#### `content/` - static copy of the pages
+#### `content/` - static copy of the pages (home, explanation, about, privacy).
 
 #### `store/` - Zustand store (`useAppStore.ts`) keeping the last results in memory only.
 
